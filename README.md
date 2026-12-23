@@ -9,7 +9,7 @@ It sends in one of two ways, and you choose in the settings:
 
 Works with Grav 1.7 and Grav 2. PHP 7.3 or later.
 
-![A contact form of a Grav site, and the settings of the plugin in the Admin](https://raw.githubusercontent.com/arabybot/grav-plugin-whatsapp-form/main/.github/settings.png)
+![The settings of the plugin in the Admin](https://raw.githubusercontent.com/arabybot/grav-plugin-whatsapp-form/main/.github/settings.png)
 
 ## Install
 
