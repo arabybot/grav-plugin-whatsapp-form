@@ -72,7 +72,7 @@ class Text
 
         // Checkboxes and multiple choices: the chosen ones. With "use: keys" Grav gives {gift: 1, fast: 0} instead of a list.
         if (is_array($value)) {
-            $switches = array_diff(array_map('strval', array_filter($value, 'is_scalar')), ['0', '1', '']) === [];
+            $switches = is_string(key($value)) && array_diff(array_map('strval', array_filter($value, 'is_scalar')), ['0', '1', '']) === [];
             $value = $switches ? array_keys(array_filter($value)) : array_filter($value, 'is_scalar');
             $value = implode(', ', $value);
         }
