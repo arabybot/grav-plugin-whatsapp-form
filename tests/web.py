@@ -72,7 +72,7 @@ with sync_playwright() as p:
         got = sent()
         ok(f'to the visitor: {typed} is {wanted}', bool(got) and got[-1]['body']['to'] == wanted and got[-1]['body']['template']['language'] == {'code': 'ar'})
     count = len(sent())
-    for typed in ('call me', '201007654321,201007654322', '12', '<script>1</script>'):
+    for typed in ('call me', '201007654321,201007654322', '12', '{message}'):
         text = submit('/confirm', phone=typed)
         ok(f'"{typed}" gets nothing and breaks nothing', len(sent()) == count and 'Thank you, we got it' in text)
 
