@@ -1,0 +1,58 @@
+name: Tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.3', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', coverage: none }
+      - run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: What GPM installs has no test files in it
+        run: |
+          git archive --format=tar HEAD | tar -t > /tmp/archive.txt
+          ! grep -E '^(tests/|\.github/|\.git)' /tmp/archive.txt
+          grep -qx blueprints.yaml /tmp/archive.txt && grep -qx whatsapp-form.php /tmp/archive.txt
+
+  grav:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { grav: 1.7.53.12, php: '7.4', major: 1 }
+          - { grav: 1.7.53.12, php: '8.3', major: 1 }
+          - { grav: 2.2.48, php: '8.3', major: 2 }
+          - { grav: 2.2.48, php: '8.5', major: 2 }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: plugin }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', coverage: none, extensions: 'gd, intl, zip, curl, mbstring, openssl' }
+      - name: Install Grav with its admin
+        run: |
+          curl -sSL -o grav.zip https://github.com/getgrav/grav/releases/download/${{ matrix.grav }}/grav-admin-v${{ matrix.grav }}.zip
+          unzip -q grav.zip
+          mkdir grav-admin/user/plugins/whatsapp-form
+          git -C plugin archive HEAD | tar -x -C grav-admin/user/plugins/whatsapp-form
+          cp -r plugin/tests grav-admin/user/plugins/whatsapp-form/
+          cd grav-admin
+          bin/gpm version grav admin admin2 email || true
+          bin/plugin login new-user -u owner -p Gr4v-Test-Only -e owner@example.org -P b -N Owner -t Owner -s enabled --no-interaction
+      - name: Forms, command and settings page
+        working-directory: grav-admin
+        run: |
+          pip install -q playwright && playwright install --with-deps chromium > /dev/null
+          mkdir -p ../pictures
+          bash user/plugins/whatsapp-form/tests/run.sh ../pictures ${{ matrix.major }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'pictures-${{ matrix.grav }}-${{ matrix.php }}', path: pictures }

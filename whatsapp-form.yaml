@@ -1,0 +1,10 @@
+enabled: true
+provider: meta
+token: ''
+phone_number_id: ''
+template: ''
+language: en
+to: ''
+country_code: ''
+most_per_hour: 60
+most_per_number: 3

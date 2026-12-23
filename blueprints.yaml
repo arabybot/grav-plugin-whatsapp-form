@@ -1,0 +1,96 @@
+name: WhatsApp Form Messages
+slug: whatsapp-form
+type: plugin
+version: 1.0.0
+description: Sends a WhatsApp template message when a form is submitted, to you or to the visitor. Straight through Meta's Cloud API with your own token, or through ArabyBot.
+icon: whatsapp
+author:
+  name: ArabyBot
+  email: support@arabybot.com
+  url: https://arabybot.com
+homepage: https://arabybot.com/integrations/grav
+docs: https://github.com/arabybot/grav-plugin-whatsapp-form/blob/main/README.md
+bugs: https://github.com/arabybot/grav-plugin-whatsapp-form/issues
+keywords: whatsapp, form, notification, contact form, cloud api, message, lead
+license: MIT
+compatibility:
+  grav: ['1.7', '2.0']
+dependencies:
+  - { name: grav, version: '>=1.7.41' }
+  - { name: form, version: '>=7.0.0' }
+
+form:
+  validation: strict
+  fields:
+    enabled:
+      type: toggle
+      label: PLUGIN_ADMIN.PLUGIN_STATUS
+      highlight: 1
+      default: 1
+      options:
+        1: PLUGIN_ADMIN.ENABLED
+        0: PLUGIN_ADMIN.DISABLED
+      validate:
+        type: bool
+    provider:
+      type: select
+      size: medium
+      label: PLUGIN_WHATSAPP_FORM.SET_PROVIDER
+      help: PLUGIN_WHATSAPP_FORM.SET_PROVIDER_HELP
+      default: meta
+      options:
+        meta: PLUGIN_WHATSAPP_FORM.PROVIDER_META
+        arabybot: PLUGIN_WHATSAPP_FORM.PROVIDER_ARABYBOT
+    token:
+      type: password
+      label: PLUGIN_WHATSAPP_FORM.SET_TOKEN
+      help: PLUGIN_WHATSAPP_FORM.SET_TOKEN_HELP
+      autocomplete: new-password
+    phone_number_id:
+      type: text
+      size: medium
+      label: PLUGIN_WHATSAPP_FORM.SET_PHONE_NUMBER_ID
+      help: PLUGIN_WHATSAPP_FORM.SET_PHONE_NUMBER_ID_HELP
+      placeholder: '106540352242922'
+    template:
+      type: text
+      size: medium
+      label: PLUGIN_WHATSAPP_FORM.SET_TEMPLATE
+      help: PLUGIN_WHATSAPP_FORM.SET_TEMPLATE_HELP
+      placeholder: website_message
+    language:
+      type: text
+      size: x-small
+      label: PLUGIN_WHATSAPP_FORM.SET_LANGUAGE
+      help: PLUGIN_WHATSAPP_FORM.SET_LANGUAGE_HELP
+      default: en
+    to:
+      type: text
+      size: medium
+      label: PLUGIN_WHATSAPP_FORM.SET_TO
+      help: PLUGIN_WHATSAPP_FORM.SET_TO_HELP
+      placeholder: '+201001234567'
+    country_code:
+      type: text
+      size: x-small
+      label: PLUGIN_WHATSAPP_FORM.SET_COUNTRY_CODE
+      help: PLUGIN_WHATSAPP_FORM.SET_COUNTRY_CODE_HELP
+      placeholder: '20'
+    most_per_hour:
+      type: number
+      size: x-small
+      label: PLUGIN_WHATSAPP_FORM.SET_MOST_PER_HOUR
+      help: PLUGIN_WHATSAPP_FORM.SET_MOST_PER_HOUR_HELP
+      default: 60
+      validate:
+        type: int
+        min: 0
+    most_per_number:
+      type: number
+      size: x-small
+      label: PLUGIN_WHATSAPP_FORM.SET_MOST_PER_NUMBER
+      help: PLUGIN_WHATSAPP_FORM.SET_MOST_PER_NUMBER_HELP
+      default: 3
+      validate:
+        type: int
+        min: 0

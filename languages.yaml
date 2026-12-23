@@ -1,0 +1,66 @@
+en:
+  PLUGIN_WHATSAPP_FORM:
+    SET_PROVIDER: Send through
+    SET_PROVIDER_HELP: Meta's Cloud API with your own WhatsApp Business account, or an ArabyBot account.
+    PROVIDER_META: Meta Cloud API
+    PROVIDER_ARABYBOT: ArabyBot
+    SET_TOKEN: Access token
+    SET_TOKEN_HELP: "Meta: the permanent token of a system user. ArabyBot: a send key. The environment variable WHATSAPP_FORM_TOKEN is used instead when it is set."
+    SET_PHONE_NUMBER_ID: Phone number ID
+    SET_PHONE_NUMBER_ID_HELP: "Meta only. It is in the WhatsApp Manager, and it is not the phone number itself."
+    SET_TEMPLATE: Message template
+    SET_TEMPLATE_HELP: The name of an approved template. A form can name another one.
+    SET_LANGUAGE: Template language
+    SET_LANGUAGE_HELP: Its language code, as in the WhatsApp Manager, such as en, en_US or ar.
+    SET_TO: Send to
+    SET_TO_HELP: Your number with its country code. Several are separated by commas. A form can name others.
+    SET_COUNTRY_CODE: Default country code
+    SET_COUNTRY_CODE_HELP: Put before numbers that visitors type without one, such as 0100 123 4567.
+    SET_MOST_PER_HOUR: Most messages an hour
+    SET_MOST_PER_HOUR_HELP: Stops a robot that fills the form from spending your balance. 0 for no limit.
+    SET_MOST_PER_NUMBER: Most messages a day to one visitor
+    SET_MOST_PER_NUMBER_HELP: Counts only numbers typed in a form, not yours. 0 for no limit.
+ar:
+  PLUGIN_WHATSAPP_FORM:
+    SET_PROVIDER: الإرسال عبر
+    SET_PROVIDER_HELP: واجهة ميتا السحابية بحساب واتساب للأعمال الخاص بك، أو حساب عربي بوت.
+    PROVIDER_META: واجهة ميتا السحابية
+    PROVIDER_ARABYBOT: عربي بوت
+    SET_TOKEN: رمز الوصول
+    SET_TOKEN_HELP: "ميتا: الرمز الدائم لمستخدم النظام. عربي بوت: مفتاح الإرسال. ويُستخدم متغير البيئة WHATSAPP_FORM_TOKEN بدلًا منه إن وُجد."
+    SET_PHONE_NUMBER_ID: معرّف رقم الهاتف
+    SET_PHONE_NUMBER_ID_HELP: "لميتا فقط. تجده في مدير واتساب، وهو غير رقم الهاتف نفسه."
+    SET_TEMPLATE: قالب الرسالة
+    SET_TEMPLATE_HELP: اسم قالب معتمد. ويمكن لكل نموذج أن يحدد قالبًا آخر.
+    SET_LANGUAGE: لغة القالب
+    SET_LANGUAGE_HELP: رمز لغته كما في مدير واتساب، مثل en أو en_US أو ar.
+    SET_TO: الإرسال إلى
+    SET_TO_HELP: رقمك مع رمز الدولة، وافصل بين الأرقام بفاصلة. ويمكن لكل نموذج أن يحدد أرقامًا أخرى.
+    SET_COUNTRY_CODE: رمز الدولة الافتراضي
+    SET_COUNTRY_CODE_HELP: يُضاف إلى الأرقام التي يكتبها الزوار من دونه، مثل 0100 123 4567.
+    SET_MOST_PER_HOUR: أقصى عدد رسائل في الساعة
+    SET_MOST_PER_HOUR_HELP: يمنع برنامجًا يملأ النموذج من استهلاك رصيدك. اكتب 0 لإلغاء الحد.
+    SET_MOST_PER_NUMBER: أقصى عدد رسائل في اليوم للزائر الواحد
+    SET_MOST_PER_NUMBER_HELP: يحسب الأرقام المكتوبة في النموذج فقط، لا رقمك. اكتب 0 لإلغاء الحد.
+fr:
+  PLUGIN_WHATSAPP_FORM:
+    SET_PROVIDER: Envoyer par
+    SET_PROVIDER_HELP: L'API Cloud de Meta avec votre propre compte WhatsApp Business, ou un compte ArabyBot.
+    PROVIDER_META: API Cloud de Meta
+    PROVIDER_ARABYBOT: ArabyBot
+    SET_TOKEN: Jeton d'accès
+    SET_TOKEN_HELP: "Meta : le jeton permanent d'un utilisateur système. ArabyBot : une clé d'envoi. La variable d'environnement WHATSAPP_FORM_TOKEN la remplace si elle existe."
+    SET_PHONE_NUMBER_ID: Identifiant du numéro
+    SET_PHONE_NUMBER_ID_HELP: "Meta seulement. Il se trouve dans WhatsApp Manager et n'est pas le numéro lui-même."
+    SET_TEMPLATE: Modèle de message
+    SET_TEMPLATE_HELP: Le nom d'un modèle approuvé. Un formulaire peut en indiquer un autre.
+    SET_LANGUAGE: Langue du modèle
+    SET_LANGUAGE_HELP: Son code de langue dans WhatsApp Manager, comme en, en_US ou ar.
+    SET_TO: Envoyer à
+    SET_TO_HELP: Votre numéro avec l'indicatif du pays. Séparez-en plusieurs par des virgules. Un formulaire peut en indiquer d'autres.
+    SET_COUNTRY_CODE: Indicatif par défaut
+    SET_COUNTRY_CODE_HELP: Ajouté aux numéros que les visiteurs tapent sans indicatif, comme 0100 123 4567.
+    SET_MOST_PER_HOUR: Messages par heure, au plus
+    SET_MOST_PER_HOUR_HELP: Empêche un robot qui remplit le formulaire de dépenser votre solde. 0 pour aucune limite.
+    SET_MOST_PER_NUMBER: Messages par jour à un visiteur, au plus
+    SET_MOST_PER_NUMBER_HELP: Ne compte que les numéros tapés dans un formulaire, pas le vôtre. 0 pour aucune limite.
