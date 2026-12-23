@@ -23,7 +23,13 @@ Or copy this repository to `user/plugins/whatsapp-form`.
 
 1. **Make a template.** WhatsApp only lets a business open a conversation with an approved template. In the [WhatsApp Manager](https://business.facebook.com/wa/manage/message-templates/), add one of the Utility category named `website_message`:
 
-   > New message on the website from {{1}}. They wrote: {{2}} You can answer them now.
+   ```text
+   New message on the website from {{1}}.
+
+   {{2}}
+
+   You can answer them now.
+   ```
 
 2. **Fill in the settings**, in Admin > Plugins > WhatsApp Form Messages, or in `user/config/plugins/whatsapp-form.yaml`:
 

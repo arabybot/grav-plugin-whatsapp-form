@@ -46,6 +46,7 @@ form:
       label: PLUGIN_WHATSAPP_FORM.SET_TOKEN
       help: PLUGIN_WHATSAPP_FORM.SET_TOKEN_HELP
       autocomplete: new-password
+      password_policy: false
     phone_number_id:
       type: text
       size: medium
