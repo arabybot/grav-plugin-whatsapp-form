@@ -35,14 +35,15 @@ def fresh():
 with sync_playwright() as p:
     browser = p.chromium.launch()
     page = browser.new_page(viewport={'width': 1100, 'height': 900}, device_scale_factor=1.5)
+    page.set_default_timeout(10000)
 
     def submit(where, name='Nour Hassan', phone='0100 765 4321', message='Do you deliver on Friday?', keep=None):
         page.goto(base + where)
         page.fill('[name="data[name]"]', name)
         page.fill('[name="data[phone]"]', phone)
         page.fill('[name="data[message]"]', message)
-        page.check('[name="data[days][fri]"]')
-        page.check('[name="data[days][sat]"]')
+        for box in ('days-fri', 'days-sat', 'extras-fast'):
+            page.click(f'label[for="{box}"]')
         keep and page.screenshot(path=f'{out}/{keep}-{grav}.png')
         page.click('form button[type=submit]')
         page.wait_for_load_state('load')
@@ -61,7 +62,8 @@ with sync_playwright() as p:
     ok('to the owner, digits only', one['body']['to'] == '201001234567')
     ok('the template and its language', one['body']['template']['name'] == 'website_message' and one['body']['template']['language'] == {'code': 'en'})
     words = [x['text'] for x in one['body']['template']['components'][0]['parameters']]
-    ok('the words, on one line, never run as Twig and never filled twice', words == ['Nour Hassan', 'First line second line {{ 7*7 }} {phone}', 'fri, sat', '-'] or words == ['Nour Hassan', 'First line second line {{ 7*7 }} {phone}', '1, 1', '-'])
+    ok('the words, on one line, never run as Twig and never filled twice', words[:2] == ['Nour Hassan', 'First line second line {{ 7*7 }} {phone}'])
+    ok('ticked boxes by name, and a dash for a field that is not there', words[2:] == ['fri, sat', 'fast', '-'])
     ok('nothing in the log', 'whatsapp-form' not in log())
 
     fresh()

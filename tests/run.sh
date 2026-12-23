@@ -21,6 +21,7 @@ form:
     phone: { label: 'WhatsApp number', type: tel }
     message: { label: Message, type: textarea }
     days: { label: 'Good days', type: checkboxes, options: { fri: Friday, sat: Saturday } }
+    extras: { label: Extras, type: checkboxes, use: keys, options: { gift: Gift, fast: Fast } }
   buttons:
     submit: { type: submit, value: Send }
   process:
@@ -31,7 +32,7 @@ $2
 # Contact us
 Y
 }
-page user/pages/90.contact/form.md "        variables: ['{name}', '{message}', '{days}', '{not_a_field}']" contact
+page user/pages/90.contact/form.md "        variables: ['{name}', '{message}', '{days}', '{extras}', '{not_a_field}']" contact
 page user/pages/91.confirm/form.md "        to: '{phone}'
         template: message_received
         language: ar
