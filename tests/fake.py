@@ -13,7 +13,8 @@ class Fake(BaseHTTPRequestHandler):
             return self.answer(401, {'error': {'message': 'Invalid OAuth access token ' + token[7:], 'type': 'OAuthException', 'code': 190}})
         name = body['template'] if isinstance(body['template'], str) else body['template']['name']
         if name == 'missing':
-            return self.answer(404, {'error': {'message': '(#132001) Template name does not exist in the translation', 'code': 132001}})
+            return self.answer(404, {'success': False, 'error_code': 'TEMPLATE_NOT_FOUND', 'message': 'القالب غير موجود', 'message_en': 'There is no template with this name.'} if self.path == '/messages/template'
+                               else {'error': {'message': '(#132001) Template name does not exist in the translation', 'code': 132001}})
         if name == 'moved':
             self.send_response(302)
             self.send_header('Location', 'http://127.0.0.1:8098/elsewhere')

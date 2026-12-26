@@ -73,8 +73,10 @@ class Sender
             return '';
         }
 
-        $error = is_array($said) && is_array($said['error'] ?? null) ? $said['error'] : [];
-        $reason = is_scalar($error['message'] ?? null) ? (string) $error['message'] : '';
+        $said = is_array($said) ? $said : [];
+        $error = is_array($said['error'] ?? null) ? $said['error'] : [];
+        $reason = $through === 'meta' ? ($error['message'] ?? '') : ($said['message_en'] ?? $said['message'] ?? $said['error_code'] ?? '');
+        $reason = is_scalar($reason) ? (string) $reason : '';
         // Meta repeats the token in some errors.
         $reason = str_replace($token, '…', $reason);
 

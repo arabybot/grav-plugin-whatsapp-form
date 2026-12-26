@@ -108,6 +108,10 @@ with sync_playwright() as p:
     print(json.dumps(asked[:1], ensure_ascii=False))
     ok('through ArabyBot, to two numbers', [x['body']['to'] for x in asked] == ['201001234567', '201001234568'] and all(x['path'] == '/messages/template' and x['token'] == 'Bearer good-token' for x in asked))
     ok('with its own way of writing it', asked[0]['body']['template'] == 'website_message' and asked[0]['body']['language'] == 'en' and asked[0]['body']['variables'][0] == 'Nour Hassan')
+    config(provider='arabybot', template='missing')
+    fresh()
+    submit('/contact')
+    ok('and the reason when it refuses', 'ArabyBot answered HTTP 404. There is no template with this name.' in log())
 
     # The settings page.
     config()

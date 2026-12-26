@@ -1,3 +1,9 @@
+# 1.0.1
+## 2026-12-26
+
+1. [](#bugfix)
+    * ArabyBot's reason for refusing a message is shown. Only the HTTP number was.
+
 # 1.0.0
 ## 2026-12-23
 

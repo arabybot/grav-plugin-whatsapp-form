@@ -1,7 +1,7 @@
 name: WhatsApp Form Messages
 slug: whatsapp-form
 type: plugin
-version: 1.0.0
+version: 1.0.1
 description: Sends a WhatsApp template message when a form is submitted, to you or to the visitor. Straight through Meta's Cloud API with your own token, or through ArabyBot.
 icon: whatsapp
 author:
